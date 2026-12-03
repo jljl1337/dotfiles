@@ -24,28 +24,37 @@ vim.keymap.set('n', '<leader>/', 'gcc', { remap = true, desc = 'Toggle comment (
 vim.keymap.set('v', '<leader>/', 'gc', { remap = true, desc = 'Toggle comment (selection)' })
 
 -- Using <leader> + 1..9 to navigate
-local function focus_window(n)
-    -- filetypes to treat as "tree" and skip
-    local tree_filetypes = {
-        NvimTree = true,
-        ['neo-tree'] = true,
-        ['neo-tree-popup'] = true,
-        minifiles = true,
-        -- oil = true,
-    }
+local tree_filetypes = {
+    NvimTree = true,
+    ['neo-tree'] = true,
+    ['neo-tree-popup'] = true,
+    minifiles = true,
+    -- oil = true,
+}
 
-    local wins = vim.api.nvim_tabpage_list_wins(0)
+local function is_tree_win(win)
+    local buf = vim.api.nvim_win_get_buf(win)
+    local ft = vim.bo[buf].filetype
+    local name = vim.api.nvim_buf_get_name(buf)
+
+    return tree_filetypes[ft]
+        or name:match('NvimTree_') -- nvim-tree buffer name
+        or name:match('neo%-tree')
+end
+
+local function focus_window(n)
     local candidates = {}
 
-    for _, win in ipairs(wins) do
-        local buf = vim.api.nvim_win_get_buf(win)
-        local ft = vim.api.nvim_get_option_value('filetype', { buf = buf })
-        if not tree_filetypes[ft] then
+    for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+        local cfg = vim.api.nvim_win_get_config(win)
+        local is_floating = cfg.relative ~= ''
+
+        if not is_floating and not is_tree_win(win) then
             table.insert(candidates, win)
         end
     end
 
-    -- sort by position so numbering matches visual layout (top-to-bottom, left-to-right)
+    -- sort by position (top-to-bottom, then left-to-right)
     table.sort(candidates, function(a, b)
         local pa = vim.api.nvim_win_get_position(a)
         local pb = vim.api.nvim_win_get_position(b)
@@ -61,9 +70,8 @@ local function focus_window(n)
 end
 
 for i = 1, 9 do
-    vim.keymap.set('n', '<leader>' .. i, function()
-        focus_window(i)
-    end, { desc = 'Focus window ' .. i .. ' (skip tree)' })
+    vim.keymap.set('n', '<leader>' .. i, function() focus_window(i) end,
+        { desc = 'Focus window ' .. i })
 end
 
 -- Save
