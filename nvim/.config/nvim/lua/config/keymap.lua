@@ -140,6 +140,7 @@ vim.keymap.set('n', '<leader>fd', ':Telescope diagnostics<cr>', { desc = 'Telesc
 vim.keymap.set('n', 'gd', ':Telescope lsp_definitions<cr>', { desc = 'Telescope LSP definitions' })
 vim.keymap.set('n', 'gf', ':Telescope lsp_references<cr>', { desc = 'Telescope LSP references' })
 vim.keymap.set('n', 'gi', ':Telescope lsp_implementations<cr>', { desc = 'Telescope LSP implementations' })
+vim.keymap.set('n', 'gt', ':Telescope lsp_type_definitions<cr>', { desc = 'Telescope LSP type definitions' })
 
 -- Lspsaga
 vim.keymap.set('n', '[d', "<cmd>Lspsaga diagnostic_jump_prev<CR>")
