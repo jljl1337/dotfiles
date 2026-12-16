@@ -1,5 +1,5 @@
 # nvim
 
-## Environment Variables
+## Copilot
 
-- `OPENCODE_API_KEY` — API key used for the code completion service
+Run `:Copilot auth` to set up account.

@@ -2,7 +2,7 @@ return {
     'nvim-lualine/lualine.nvim',
     dependencies = {
         'nvim-tree/nvim-web-devicons',
-        'milanglacier/minuet-ai.nvim',
+        'AndreM222/copilot-lualine',
     },
     event = 'VeryLazy',
     config = function()
@@ -19,7 +19,7 @@ return {
                 lualine_b = { 'branch', 'diff', 'diagnostics' },
                 lualine_c = { 'filename' },
                 lualine_x = {
-                    { require('minuet.lualine') }, -- AI request indicator
+                    'copilot',
                     'encoding',
                     'fileformat',
                     'filetype',
