@@ -3,6 +3,7 @@ return {
     ---@module 'oil'
     ---@type oil.SetupOpts
     opts = {
+        use_default_keymaps = false,
         keymaps = {
             ["g?"] = { "actions.show_help", mode = "n" },
             ["<CR>"] = "actions.select",
@@ -21,7 +22,17 @@ return {
             -- ["g."] = { "actions.toggle_hidden", mode = "n" },
             -- ["g\\"] = { "actions.toggle_trash", mode = "n" },
         },
-        use_default_keymaps = false,
+        view_options = {
+            -- Show files and directories that start with "."
+            show_hidden = true,
+            natural_order = false,
+            sort = {
+                -- sort order can be "asc" or "desc"
+                -- see :help oil-columns to see which columns are sortable
+                { "type", "asc" },
+                { "name", "asc" },
+            },
+        },
     },
     -- Optional dependencies
     dependencies = { "nvim-tree/nvim-web-devicons" },
