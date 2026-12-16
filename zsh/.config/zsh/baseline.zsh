@@ -88,3 +88,10 @@ export HOMEBREW_NO_INSTALL_CLEANUP=TRUE
 # general
 export VISUAL="$(which nvim)"
 export EDITOR="$(which nvim)"
+
+# Load ~/.env if it exists
+if [ -f "$HOME/.env" ]; then
+    set -a
+    source "$HOME/.env"
+    set +a
+fi

@@ -131,6 +131,13 @@ Create a new file `~/.gitconfig.local` and add the following content:
     email = <your email>
 ```
 
+Create a new file `~/.env` and add the environment variables that should not be
+tracked, refer to the readme of each package for more information, for example:
+
+```
+SOME_API_KEY=<your-some-api-key>
+```
+
 ## Usage
 
 ### `devbox`: Package Management
