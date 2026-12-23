@@ -161,6 +161,13 @@ vim.keymap.set("n", "<leader>hus", "<cmd>Gitsigns undo_stage_hunk<cr>", { desc =
 
 -- Neogit
 vim.keymap.set("n", "<leader>gg", "<cmd>Neogit<cr>", { desc = "Show Neogit UI" })
+vim.keymap.set("n", "<leader>gG", function()
+    local file = vim.fn.expand("%:t") -- just the filename
+    require("neogit").open({ cwd = vim.fn.expand("%:p:h") })
+    vim.defer_fn(function()
+        vim.fn.search(file, "w")
+    end, 100)
+end, { desc = "Show Neogit UI (focus current file)" })
 
 -- Hop
 vim.keymap.set("n", "<leader>z", "<cmd>HopChar1<cr>", { desc = "Hop to character" })
