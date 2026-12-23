@@ -17,7 +17,8 @@
     "vscode-json-languageserver@latest",
     "lua-language-server@latest",
     "opencode@latest",
-    "mise@latest"
+    "mise@latest",
+    "tree-sitter@latest"
   ],
   "shell": {
     "init_hook": [

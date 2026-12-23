@@ -343,7 +343,7 @@
     },
     "nodejs@latest": {
       "last_modified": "2026-08-06T00:10:29Z",
-      "plugin_version": "0.0.5",
+      "plugin_version": "0.0.6",
       "resolved": "github:NixOS/nixpkgs/70ce234312134a463ba7728e94da2486a1d237ac#nodejs_26",
       "source": "devbox-search",
       "version": "26.7.0",
@@ -617,6 +617,68 @@
             }
           ],
           "store_path": "/nix/store/7gymypzb9vclhpwphkya6x1ykpf4gkx2-tmux-3.7"
+        }
+      }
+    },
+    "tree-sitter@latest": {
+      "last_modified": "2026-12-17T07:46:21Z",
+      "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575#tree-sitter",
+      "source": "devbox-search",
+      "version": "0.27.1",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/1d2h8shcj7xzza89qinbf3pxh4is4sgk-tree-sitter-0.27.1",
+              "default": true
+            },
+            {
+              "name": "dev",
+              "path": "/nix/store/6p5jrq32cjywnaxsx2sqha00bnj16ak1-tree-sitter-0.27.1-dev"
+            },
+            {
+              "name": "lib",
+              "path": "/nix/store/76x477sz0rkklcg50wimqqrpb5xsgd12-tree-sitter-0.27.1-lib"
+            }
+          ],
+          "store_path": "/nix/store/1d2h8shcj7xzza89qinbf3pxh4is4sgk-tree-sitter-0.27.1"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/kgh0ppg37lk2qix1n0gp4xqkpl8yw5fs-tree-sitter-0.27.1",
+              "default": true
+            },
+            {
+              "name": "dev",
+              "path": "/nix/store/3sl7mi4akm24whk5ibpam5aymrnxhisz-tree-sitter-0.27.1-dev"
+            },
+            {
+              "name": "lib",
+              "path": "/nix/store/nlp6npyvil739q0wj9jgiz7knllxnkm2-tree-sitter-0.27.1-lib"
+            }
+          ],
+          "store_path": "/nix/store/kgh0ppg37lk2qix1n0gp4xqkpl8yw5fs-tree-sitter-0.27.1"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/6llr1b085k7hp4xn0lldwwwh91jd3cm5-tree-sitter-0.27.1",
+              "default": true
+            },
+            {
+              "name": "dev",
+              "path": "/nix/store/32qax23wfmd3i5kx08j5nqafvgvajx6z-tree-sitter-0.27.1-dev"
+            },
+            {
+              "name": "lib",
+              "path": "/nix/store/pmxjqmkw55n5lgaf6wfn09sbg0q3f1rb-tree-sitter-0.27.1-lib"
+            }
+          ],
+          "store_path": "/nix/store/6llr1b085k7hp4xn0lldwwwh91jd3cm5-tree-sitter-0.27.1"
         }
       }
     },
