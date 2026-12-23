@@ -209,3 +209,8 @@ vim.keymap.set('n', '<leader>M', function()
     require('treesj').toggle({ split = { recursive = true } })
 end, { desc = 'Toggle split/join recursively' })
 
+-- nvim-surround
+vim.keymap.set("n", "sa", "<plug>(nvim-surround-normal)", { desc = "add surrounding in normal mode" })
+vim.keymap.set("n", "sd", "<plug>(nvim-surround-delete)", { desc = "delete surrounding in normal mode" })
+vim.keymap.set("n", "sc", "<plug>(nvim-surround-change)", { desc = "change surrounding in normal mode" })
+vim.keymap.set("x", "s", "<plug>(nvim-surround-visual)", { desc = "add surrounding in visual mode" })
